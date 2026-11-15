@@ -8,6 +8,9 @@
       "deliveries": "Deliveries",
       "categories": "Categories",
       "brands": "Brands",
+      "products": "Products",
+      "users": "Users",
+      "activityLogs": "Activity Logs",
       "brandName": "Zain IT",
       "brandSubtitle": "Store Management",
       "mainMenu": "MAIN MENU",
@@ -296,7 +299,8 @@
          "noVariants": "No variants added.",
          "statusActive": "Active",
          "statusHidden": "Hidden",
-         "addImages": "Add Images"
+         "addImages": "Add Images",
+         "edit": "Edit"
       },
       "images": {
          "titlePrefix": "Main Product Images (",
@@ -305,6 +309,12 @@
          "noImages": "No product images uploaded.",
          "mainBadge": "Main"
       }
+   },
+   "StaffEditVariant": {
+      "titlePrefix": "Edit variant: ",
+      "active": "Visible in store",
+      "cancel": "Cancel",
+      "submit": "Save changes"
    },
    "StaffProductsTable": {
       "editProduct": "Edit Product",
@@ -432,6 +442,18 @@
          "AUDIT_CORRECTION": "Audit Correction",
          "RETURN": "Customer Return"
       }
+   },
+   "StaffEditProduct": {
+      "titlePrefix": "تعديل المنتج: ",
+      "nameEn": "الاسم (إنجليزي)",
+      "nameAr": "الاسم (عربي)",
+      "slug": "الرابط (Slug)",
+      "basePrice": "السعر الأساسي",
+      "descriptionEn": "الوصف (إنجليزي)",
+      "descriptionAr": "الوصف (عربي)",
+      "active": "ظاهر في المتجر",
+      "cancel": "إلغاء",
+      "submit": "حفظ التعديلات"
    },
    "DeliveryCard": {
       "order": "Order",

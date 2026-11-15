@@ -1,0 +1,145 @@
+{
+   "PrivacyPolicy": {
+   "title": "Privacy Policy",
+   "updated": "Last updated: 11/10/2026",
+   "intro": "Zain Store (“we”, “us”) respects your privacy. This policy explains what personal data we collect when you use our website, why we collect it, and the choices you have.",
+   "sections": [
+      {
+         "title": "Information We Collect",
+         "list": [
+         "Account information: name, email address, and phone number.",
+         "Order information: shipping address and details of the products you purchase.",
+         "Technical information: IP address, browser type, device, and cookies.",
+         "Payment information: we do not store your card details. Payments are processed by our third-party payment provider."
+         ]
+      },
+      {
+         "title": "How We Use Your Information",
+         "list": [
+            "To create and manage your account.",
+            "To process, ship, and support your orders.",
+            "To prevent fraud and keep the website secure.",
+            "To improve our website and services.",
+            "To send you offers and updates, only if you agree to receive them."
+            ]
+         }
+      ]
+   },
+   "TermsOfUse": {
+   "title": "Terms of Use",
+   "updated": "Last updated: 11/10/2026",
+   "intro": "Welcome to Zain Store. By accessing our website or placing an order, you agree to these terms. Please read them carefully.",
+   "sections": [
+      {
+         "title": "Acceptance of Terms",
+         "paragraphs": [
+         "By using this website, creating an account, or placing an order, you confirm that you have read and agreed to these terms and our Privacy Policy. If you do not agree, please do not use the website."
+         ]
+      },
+      {
+         "title": "Eligibility and Your Account",
+         "list": [
+         "You must be at least 18 years old, or use the website under the supervision of a parent or legal guardian.",
+         "You are responsible for the accuracy of your account information.",
+         "You are responsible for keeping your login details secure and for all activity under your account."
+         ]
+      },
+      {
+         "title": "Products and Pricing",
+         "list": [
+         "All prices are shown in Egyptian Pounds (EGP) and [include / do not include] VAT.",
+         "Product availability is not guaranteed until your order is confirmed.",
+         "We make every effort to display accurate descriptions, specifications, and prices. If we find an error, we may correct it or cancel the affected order and refund any amount paid.",
+         "Product images are for illustration and may differ slightly from the actual product."
+         ]
+      },
+      {
+         "title": "Orders and Payment",
+         "list": [
+         "Placing an order is an offer to buy. The order is confirmed when we notify you by email, phone, or message.",
+         "Accepted payment methods: [PAYMENT_METHODS].",
+         "We may cancel or refuse an order in cases such as unavailable stock, pricing errors, or suspected fraud."
+         ]
+      },
+      {
+         "title": "Shipping and Delivery",
+         "list": [
+         "We deliver to [SHIPPING_AREAS].",
+         "Expected delivery time: [DELIVERY_TIME]. These are estimates, not guarantees.",
+         "Shipping costs are shown at checkout before you confirm the order.",
+         "Please check the package upon delivery and report any visible damage immediately."
+         ]
+      },
+      {
+         "title": "Returns and Exchanges",
+         "paragraphs": [
+         "You may request a return or exchange within [RETURN_DAYS] days of receiving the product, subject to the following conditions:"
+         ],
+         "list": [
+         "The product is unused, in its original condition and packaging, with all accessories.",
+         "Products that are opened, activated, or customized may not be eligible, except where the product is defective.",
+         "Return shipping costs: [WHO_PAYS_RETURN_SHIPPING].",
+         "Refunds are made using the original payment method within [REFUND_DAYS] days after we receive and inspect the product."
+         ]
+      },
+      {
+         "title": "Warranty",
+         "paragraphs": [
+         "Eligible products come with a [WARRANTY_TYPE] warranty for [WARRANTY_PERIOD]. The warranty covers manufacturing defects and does not cover damage caused by misuse, unauthorized repair or modification, power surges, liquid damage, or normal wear and tear."
+         ]
+      },
+      {
+         "title": "Acceptable Use",
+         "paragraphs": ["You agree not to:"],
+         "list": [
+         "Use the website for any unlawful or fraudulent purpose.",
+         "Attempt to gain unauthorized access to the website, other accounts, or our systems.",
+         "Use automated tools to scrape data or disrupt the website.",
+         "Copy or reuse our content for commercial purposes without permission."
+         ]
+      },
+      {
+         "title": "Intellectual Property",
+         "paragraphs": [
+         "The website’s content, including the logo, text, images, and design, belongs to [STORE_NAME] or its licensors and is protected by law. Brand names and logos of products belong to their respective owners."
+         ]
+      },
+      {
+         "title": "Limitation of Liability",
+         "paragraphs": [
+         "To the extent permitted by law, we are not liable for indirect or consequential losses, or for issues caused by misuse of products or incompatibility with your existing equipment. We encourage you to contact us to confirm compatibility before purchasing. Nothing in these terms limits your rights under applicable consumer protection laws."
+         ]
+      },
+      {
+         "title": "Third-Party Links",
+         "paragraphs": [
+         "The website may contain links to third-party websites. We are not responsible for their content or practices."
+         ]
+      },
+      {
+         "title": "Suspension and Termination",
+         "paragraphs": [
+         "We may suspend or close your account if you violate these terms or misuse the website. You may also ask us to close your account at any time."
+         ]
+      },
+      {
+         "title": "Governing Law and Disputes",
+         "paragraphs": [
+         "These terms are governed by the laws of the Arab Republic of Egypt. Any dispute will be subject to the jurisdiction of the competent Egyptian courts, after attempting to resolve it amicably."
+         ]
+      },
+      {
+         "title": "Changes to These Terms",
+         "paragraphs": [
+         "We may update these terms from time to time. The latest version is always available on this page with its update date, and continued use of the website means you accept the changes."
+         ]
+      },
+      {
+         "title": "Contact Us",
+         "paragraphs": [
+         "For any questions about these terms, contact us at [EMAIL] or [PHONE]."
+         ]
+      }
+   ]
+   }
+}

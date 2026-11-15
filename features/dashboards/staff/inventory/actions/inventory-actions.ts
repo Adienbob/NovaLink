@@ -2,6 +2,8 @@
 
 import { requireRole } from "@/app/lib/auth/require-role";
 import { supabaseAdmin } from "@/app/lib/supabase/server";
+import { Locale } from "@/app/lib/types/general-types";
+import { localizeName } from "@/features/catalog/products/helpers/localize-name";
 
 export type AdjustmentReason =
    | "RESTOCK"
@@ -17,7 +19,13 @@ export interface AdjustStockPayload {
    notes?: string;
 }
 
-export async function getInventoryVariants(searchQuery?: string) {
+type GetInventoryVariantsTypes = {
+   searchQuery?: string | null;
+   locale: Locale;
+}
+
+
+export async function getInventoryVariants({searchQuery, locale}: GetInventoryVariantsTypes = {searchQuery: "", locale: "ar"}) {
    await requireRole(["admin", "owner", "viewer", "delivery"]);
 
    let query = supabaseAdmin
@@ -34,7 +42,8 @@ export async function getInventoryVariants(searchQuery?: string) {
          is_active,
          products (
             id,
-            name,
+            name_en,
+            name_ar,
             slug,
             category_id,
             brand_id
@@ -52,10 +61,16 @@ export async function getInventoryVariants(searchQuery?: string) {
 
    if (error) {
       console.error("Error fetching inventory variants:", error);
+      
       throw new Error("FAILED_TO_FETCH_INVENTORY");
    }
 
-   return data || [];
+   return (data || []).map((variant) => ({
+      ...variant,
+      products: variant.products
+         ? localizeName(variant.products, locale)
+         : null,
+   }));
 }
 
 export async function getInventoryLogs(variantId?: string) {

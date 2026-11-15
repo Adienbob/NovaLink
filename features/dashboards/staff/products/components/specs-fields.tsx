@@ -19,7 +19,7 @@ export function SpecsFields({
    minItems = 0,
    dir = "ltr",
 }: SpecsFieldsProps) {
-   const t = useTranslations("SpecsFields");
+   const t = useTranslations("StaffSpecsFields");
 
    const { control, register, formState: { errors } } = useFormContext();
    const { fields, append, remove } = useFieldArray({ control, name });

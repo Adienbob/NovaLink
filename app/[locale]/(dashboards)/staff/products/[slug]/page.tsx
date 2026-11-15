@@ -3,6 +3,7 @@ import { auth } from "@clerk/nextjs/server"; // Clerk Standard path
 import { supabaseAdmin } from "@/app/lib/supabase/server";
 import { ProductDetailsView } from "@/features/dashboards/staff/products/components/product-details-view";
 import { Locale } from "@/app/lib/types/general-types";
+import { requireRole } from "@/app/lib/auth/require-role";
 
 interface PageProps {
    params: Promise<{
@@ -31,10 +32,8 @@ export default async function ProductDetailsPage({ params }: PageProps) {
       notFound();
    }
 
-   const { sessionClaims } = await auth();
-   const userRole = (sessionClaims as any)?.metadata?.role;
-   // Determine if user can perform actions. Actions are also protected by requireRole on server.
-   const canManage = ["admin", "owner"].includes(userRole);
+   const user = await requireRole(["viewer", "delivery", "admin", "owner"]);
+   const canManage = !!user.role && ["admin", "owner"].includes(user.role);
 
    const variants = product.product_variants || [];
    

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { ArrowLeft, Plus, Image as ImageIcon, AlertTriangle } from "lucide-react";
+import { ArrowLeft, Plus, Image as ImageIcon, AlertTriangle, Pencil } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,49 +12,50 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { AddVariantForm } from "./add-variant-form";
 import { AddImagesForm } from "./add-images-form";
 import { Separator } from "@/components/ui/separator";
+import { EditVariantForm } from "./edit-variant-form";
 
 interface ProductDetailsViewProps {
   product: any; // Type comes from Supabase query return type
   variants: any[];
   images: any[];
-  canManage: boolean; // Based on user roles checked on server
+  canManage: boolean; 
 }
 
 function StatusWarnings({ product, variants, images }: { product: any; variants: any[]; images: any[] }) {
   const t = useTranslations("StaffProductDetails");
   const activeVariants = variants.filter(v => v.is_active);
   const totalStock = variants.reduce((sum, v) => sum + v.stock_quantity, 0);
-
   const visible = product.is_active && activeVariants.length > 0 && images.length > 0 && totalStock > 0;
 
   if (visible) return null;
 
-   return (
-      <Alert className="border-amber-500 bg-amber-500/10 text-amber-900 dark:text-amber-200">
-         <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
-         <AlertTitle className="font-semibold">{t("warnings.title")}</AlertTitle>
-         <AlertDescription className="text-sm">
-            {t("warnings.reasonIntro")}
-            <ul className="list-disc list-inside mt-1.5 space-y-0.5">
-               {!product.is_active && <li>{t("warnings.inactive")}</li>}
-               {activeVariants.length === 0 && <li>{t("warnings.zeroVariants")}</li>}
-               {images.length === 0 && <li>{t("warnings.zeroImages")}</li>}
-               {totalStock === 0 && variants.length > 0 && <li>{t("warnings.zeroStock")}</li>}
-            </ul>
-         </AlertDescription>
-      </Alert>
-   );
+  return (
+    <Alert className="border-amber-500 bg-amber-500/10 text-amber-900 dark:text-amber-200">
+        <AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+        <AlertTitle className="font-semibold">{t("warnings.title")}</AlertTitle>
+        <AlertDescription className="text-sm">
+          {t("warnings.reasonIntro")}
+          <ul className="list-disc list-inside mt-1.5 space-y-0.5">
+              {!product.is_active && <li>{t("warnings.inactive")}</li>}
+              {activeVariants.length === 0 && <li>{t("warnings.zeroVariants")}</li>}
+              {images.length === 0 && <li>{t("warnings.zeroImages")}</li>}
+              {totalStock === 0 && variants.length > 0 && <li>{t("warnings.zeroStock")}</li>}
+          </ul>
+        </AlertDescription>
+    </Alert>
+  );
 }
 
 export function ProductDetailsView({ product, variants, images, canManage }: ProductDetailsViewProps) {
   const t = useTranslations("StaffProductDetails");
   const [addVariantOpen, setAddVariantOpen] = useState(false);
-  
+  const [variantToEdit, setVariantToEdit] = useState<any | null>(null);
   // Controls AddImagesForm dialog
   const [addImagesState, setAddImagesState] = useState<{ open: boolean; variantId: string | null; displayName: string }>({
     open: false, variantId: null, displayName: ""
   });
 
+  console.log(canManage)
   return (
     <div className="space-y-8 pb-10 max-w-7xl mx-auto">
       {/* Header */}
@@ -73,7 +74,6 @@ export function ProductDetailsView({ product, variants, images, canManage }: Pro
         </div>
         {canManage && (
           <div className="flex gap-2 shrink-0">
-            {/* Future phases: Edit basic details */}
             <Button variant="outline" disabled>{t("editProduct")}</Button> 
           </div>
         )}
@@ -160,9 +160,20 @@ export function ProductDetailsView({ product, variants, images, canManage }: Pro
                         </TableCell>
                         {canManage && (
                           <TableCell className="text-right">
-                            <Button size="sm" variant="outline" onClick={() => setAddImagesState({ open: true, variantId: v.id, displayName: `${v.variant_name} (${v.sku})` })}>
-                              <ImageIcon className="h-4 w-4 mr-1.5" /> {t("variants.addImages")}
-                            </Button>
+                            <div className="flex justify-end gap-2">
+                              <Button size="sm" variant="outline" onClick={() => setVariantToEdit(v)}>
+                                <Pencil className="h-4 w-4 mr-1.5" /> {t("variants.edit")}
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="outline"
+                                onClick={() =>
+                                  setAddImagesState({ open: true, variantId: v.id, displayName: `${v.variant_name} (${v.sku})` })
+                                }
+                              >
+                                <ImageIcon className="h-4 w-4 mr-1.5" /> {t("variants.addImages")}
+                              </Button>
+                            </div>
                           </TableCell>
                         )}
                       </TableRow>
@@ -212,7 +223,12 @@ export function ProductDetailsView({ product, variants, images, canManage }: Pro
       {canManage && (
         <>
           <AddVariantForm productId={product.id} open={addVariantOpen} onOpenChange={setAddVariantOpen} />
-          
+          <EditVariantForm
+              productId={product.id}
+              variant={variantToEdit}
+              open={!!variantToEdit}
+              onOpenChange={(open) => { if (!open) setVariantToEdit(null); }}
+            />
           <AddImagesForm 
             productId={product.id}
             variantId={addImagesState.variantId}

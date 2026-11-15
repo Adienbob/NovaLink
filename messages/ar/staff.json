@@ -8,6 +8,9 @@
       "deliveries": "التوصيلات",
       "categories": "الفئات",
       "brands": "العلامات التجارية",
+      "products": "المنتاجات",
+      "users": "المستخدمين",
+      "activityLogs": "سجل الأحداث",
       "brandName": "زين آي تي",
       "brandSubtitle": "إدارة المتجر",
       "mainMenu": "القائمة الرئيسية",
@@ -296,7 +299,8 @@
          "noVariants": "لم يتم إضافة متغيرات.",
          "statusActive": "نشط",
          "statusHidden": "مخفي",
-         "addImages": "إضافة صور"
+         "addImages": "إضافة صور",
+         "edit": "تعديل" 
       },
       "images": {
          "titlePrefix": "صور المنتج الرئيسية (",
@@ -305,6 +309,12 @@
          "noImages": "لم يتم رفع أي صور للمنتج.",
          "mainBadge": "رئيسية"
       }
+   },
+   "StaffEditVariant": {
+      "titlePrefix": "تعديل: ",
+      "active": "ظاهر في المتجر",
+      "cancel": "إلغاء",
+      "submit": "حفظ التعديلات"
    },
    "StaffProductsTable": {
       "editProduct": "تعديل المنتج",
@@ -432,6 +442,18 @@
          "AUDIT_CORRECTION": "تصحيح نتيجة الجرد",
          "RETURN": "مرتجع من عميل"
       }
+   },
+   "StaffEditProduct": {
+      "titlePrefix": "Edit product: ",
+      "nameEn": "Name (English)",
+      "nameAr": "Name (Arabic)",
+      "slug": "Slug",
+      "basePrice": "Base price",
+      "descriptionEn": "Description (English)",
+      "descriptionAr": "Description (Arabic)",
+      "active": "Visible in store",
+      "cancel": "Cancel",
+      "submit": "Save changes"
    },
    "DeliveryCard": {
       "order": "طلب",

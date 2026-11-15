@@ -18,16 +18,17 @@ export default async function StaffDashboardLayout({ children }: StaffDashboardL
    };
 
    return (
-      <div className="flex h-screen bg-slate-950 overflow-hidden">
-         {/* Persistent Staff Sidebar (hidden on mobile, can be toggled via mobile menu if needed) */}
-         <StaffSidebar operations={operationsData} className="hidden md:flex shrink-0" />
+      <div className="flex min-h-screen bg-slate-100">
+         {/* Sticky Sidebar */}
+         <StaffSidebar
+         operations={operationsData}
+         className="sticky top-[var(--header-h)] hidden h-[calc(100dvh-var(--header-h))] shrink-0 md:flex"
+         />
 
-         {/* Main Content Area housing all staff pages */}
-         <div className="flex-1 flex flex-col min-w-0 overflow-hidden bg-slate-100">
-         <main className="flex-1 overflow-y-auto p-6 lg:p-8">
-            {children}
+         {/* Main content: no overflow, the page itself scrolls */}
+         <main className="min-w-0 flex-1 p-6 lg:p-8">
+         {children}
          </main>
-         </div>
       </div>
    );
 }

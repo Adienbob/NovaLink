@@ -18,6 +18,7 @@ export default getRequestConfig(async ({ requestLocale }) => {
       ...(await import(`../messages/${locale}/account.json`)).default,
       ...(await import(`../messages/${locale}/staff.json`)).default,
       ...(await import(`../messages/${locale}/delivery.json`)).default,
+      ...(await import(`../messages/${locale}/legal.json`)).default,
    };
 
    return {

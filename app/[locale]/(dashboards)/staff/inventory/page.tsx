@@ -5,8 +5,16 @@ import {
    getInventoryLogs,
 } from "@/features/dashboards/staff/inventory/actions/inventory-actions";
 import { InventoryTable } from "@/features/dashboards/staff/inventory/components/inventory-table";
+import { Locale } from "@/app/lib/types/general-types";
 
-export default async function StaffInventoryPage() {
+interface PageProps {
+   params: Promise<{
+      locale: Locale;
+   }>;
+}
+
+export default async function StaffInventoryPage({ params }: PageProps) {
+   const { locale } = await params;
    const currentUser = await requireRole(["admin", "owner", "viewer", "delivery"]);
 
    const [variants, logs] = await Promise.all([

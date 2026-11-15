@@ -86,20 +86,27 @@ export function Footer({ locale = "en" }: FooterProps) {
                </h3>
                <ul className="space-y-2 text-xs text-secondary">
                <li>
-                  <span className="cursor-pointer hover:text-foreground transition-colors">
-                     {t("links.privacy")}
-                  </span>
+                  <Link 
+                     href={`/privacy`}
+                  >
+                     <span className="cursor-pointer hover:text-foreground transition-colors">
+                        {t("links.privacy")}
+                     </span>
+                  </Link>
                </li>
                <li>
-                  <span className="cursor-pointer hover:text-foreground transition-colors">
-                     {t("links.terms")}
-                  </span>
+                  <Link
+                     href={`/terms`}
+                  >
+                     <span className="cursor-pointer hover:text-foreground transition-colors">
+                        {t("links.terms")}
+                     </span>
+                  </Link>
                </li>
                </ul>
             </div>
 
          </div>
-
          {/* Bottom Bar */}
          <div className="border-t border-border pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-secondary gap-4">
             <p>{t("copyright", { year: new Date().getFullYear() })}</p>

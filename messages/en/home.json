@@ -37,8 +37,11 @@
       "empty": {
          "title": "No categories available",
          "description": "Categories will appear here once they become available."
-      }
+      },
+   "prev": "Previous",
+   "next": "Next"
    },
+   
    "Home": {
       "title": "Home"
    }
