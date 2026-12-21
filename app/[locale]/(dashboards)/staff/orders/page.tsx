@@ -27,7 +27,6 @@ export default async function StaffOrdersPage() {
             currentUserRole={user.role as "admin" | "owner" | "viewer"}
             onRefresh={async () => {
                "use server";
-               // Triggers page re-validation
             }}
          />
       </div>

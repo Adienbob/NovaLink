@@ -1,14 +1,14 @@
 import { revalidatePath } from "next/cache";
-import { useTranslations } from "next-intl";
 import { requireRole } from "@/app/lib/auth/require-role";
 import {
    getDeliveries,
    getAvailableDrivers,
 } from "@/features/dashboards/staff/deliveries/actions/deliveries-actions";
 import { DeliveriesList } from "@/features/dashboards/staff/deliveries/components/deliveries-list";
+import { getTranslations } from "next-intl/server";
 
 export default async function StaffDeliveriesPage() {
-   const t = useTranslations("StaffDeliveriesPage");
+   const t = await getTranslations("StaffDeliveriesPage");
    const currentUser = await requireRole(["admin", "owner", "delivery", "viewer"]);
 
    const [deliveries, drivers] = await Promise.all([

@@ -81,14 +81,16 @@ export function BrandsGrid({ brands, locale = "en" }: BrandsGridProps) {
                 >
                   <div className="flex h-full w-full items-center justify-center rounded-md bg-gradient-to-b from-slate-300 from-0% via-slate-100 via-75% to-white to-100% p-2">
                     {brand.logo_url ? (
-                      <Image
-                        src={brand.logo_url}
-                        alt={brand.name}
-                        width={160}
-                        height={80}
-                        draggable={false}
-                        className="max-h-full max-w-full object-contain"
-                      />
+                      <div className="relative h-full w-full">
+                        <Image
+                          src={brand.logo_url}
+                          alt={brand.name}
+                          fill
+                          sizes="128px"
+                          draggable={false}
+                          className="object-contain"
+                        />
+                      </div>
                     ) : (
                       <span className="truncate text-xs font-semibold text-slate-700">
                         {brand.name}

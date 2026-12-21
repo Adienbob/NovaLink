@@ -15,7 +15,6 @@ import "@/app/globals.css";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { GoogleTagManager } from '@next/third-parties/google';
-import { Locale } from "../lib/types/general-types";
 import { AnnouncementBar } from "@/components/navigation/announcement-bar";
 
 const arabicFont = IBM_Plex_Sans_Arabic({

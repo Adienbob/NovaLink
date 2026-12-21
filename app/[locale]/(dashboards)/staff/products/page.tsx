@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { supabaseAdmin } from "@/app/lib/supabase/server";
+import { requireRole } from "@/app/lib/auth/require-role";
 
 export default async function ProductsPage() {
+  const user = await requireRole(["admin", "owner", "viewer"]);
   const { data: products } = await supabaseAdmin
     .from("products")
     .select("id, name_en, slug, base_price, is_active")
