@@ -79,12 +79,12 @@ export default async function OrderSuccessPage({ params }: OrderSuccessPageProps
 
         {/* Actions */}
         <div className="flex flex-col sm:flex-row gap-3 pt-4">
-          <Button asChild variant="outline" className="flex-1">
+          <Button variant="outline" className="flex-1">
             <Link href={`/${locale}/account/orders`}>
               {isAr ? "عرض كل طلباتي" : "View My Orders"}
             </Link>
           </Button>
-          <Button asChild className="flex-1">
+          <Button className="flex-1">
             <Link href={`/${locale}`}>
               {isAr ? "متابعة التسوق" : "Continue Shopping"}
             </Link>

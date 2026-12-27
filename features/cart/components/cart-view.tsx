@@ -34,7 +34,7 @@ export function CartView() {
             Looks like you haven't added anything to your cart yet.
           </p>
         </div>
-        <Button asChild className="mt-2">
+        <Button className="mt-2">
           <Link href="/">Continue Shopping</Link>
         </Button>
       </div>
@@ -198,7 +198,7 @@ export function CartView() {
             </div>
           </div>
 
-          <Button asChild className="w-full h-11 font-semibold">
+          <Button className="w-full h-11 font-semibold">
             <Link href="/checkout">Proceed to Checkout</Link>
           </Button>
         </div>

@@ -30,7 +30,7 @@ const DEFAULT_SLIDES: HeroSlide[] = [
     description: 'Explore state-of-the-art routers, managed switches, and access points built for unmatched speed and reliability.',
     ctaText: 'Explore Catalog',
     ctaLink: '/products',
-    imageSrc: '/hero banner.png',
+    imageSrc: '/tp-link-banner.webp',
   },
   {
     id: 'slide-4',
@@ -39,7 +39,7 @@ const DEFAULT_SLIDES: HeroSlide[] = [
     description: 'Explore state-of-the-art routers, managed switches, and access points built for unmatched speed and reliability.',
     ctaText: 'Explore Catalog',
     ctaLink: '/products',
-    imageSrc: '/hero banner.png',
+    imageSrc: '/tenda-banner.webp',
   },
   {
     id: 'slide-2',
@@ -48,7 +48,7 @@ const DEFAULT_SLIDES: HeroSlide[] = [
     description: 'Direct access to certified Cisco, Aruba, and Grandstream equipment with full Egyptian local warranty.',
     ctaText: 'View Brands',
     ctaLink: '/brands',
-    imageSrc: '/hero banner.png',
+    imageSrc: '/fanvil-banner.webp',
   },
   {
     id: 'slide-3',
@@ -57,7 +57,7 @@ const DEFAULT_SLIDES: HeroSlide[] = [
     description: 'Scalable Wi-Fi 6 access points and structured cabling solutions engineered for dense modern environments.',
     ctaText: 'Shop Solutions',
     ctaLink: '/categories',
-    imageSrc: '/hero banner.png',
+    imageSrc: '/ruijie-banner.webp',
   },
 ];
 
@@ -92,10 +92,9 @@ export default function Hero({ locale = 'en', slides = DEFAULT_SLIDES }: HeroPro
       {/* 1. SLIDER CONTAINER */}
       <div className="absolute inset-0 z-0">
         <div
+          dir="ltr"
           className="flex h-full w-full transition-transform duration-700 ease-out"
-          style={{
-            transform: `translateX(${isRtl ? currentIndex * 100 : -currentIndex * 100}%)`,
-          }}
+          style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         >
           {slides.map((slide, index) => (
             <div key={slide.id} className="relative min-w-full h-full flex-shrink-0">

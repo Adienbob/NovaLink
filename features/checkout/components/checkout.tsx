@@ -55,7 +55,7 @@ export function Checkout({ governorates, cartItems, isAuthenticated, locale }: C
               : "Please add items to your cart before proceeding to checkout."}
           </p>
         </div>
-        <Button asChild className="mt-2">
+        <Button className="mt-2">
           <Link href={`/${locale}`}>
             {isAr ? "العودة للتسوق" : "Return to Shop"}
           </Link>

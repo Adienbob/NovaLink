@@ -1,7 +1,6 @@
 // src/components/home/BannersGrid.tsx
 'use client';
 
-import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
@@ -26,10 +25,10 @@ interface BannersGridProps {
 }
 
 export default function BannersGrid({
-  wideBannerSrc = '/wide.png', // Fill your image path here
-  lessWiderFullHeightSrc = '/lessWider.png', // Fill your image path here
-  stackedTopSrc = '/small.png', // Fill your image path here
-  stackedBottomSrc = '/small2.png', // Fill your image path here
+  wideBannerSrc = '/large.jpeg', // Fill your image path here
+  lessWiderFullHeightSrc = '/mid.jpeg', // Fill your image path here
+  stackedTopSrc = '/small-1.jpeg', // Fill your image path here
+  stackedBottomSrc = '/small-2.jpeg', // Fill your image path here
   smallTopSrc = '', // Fill your image path here
   smallBottomSrc = '', // Fill your image path here
   className = '',
@@ -59,7 +58,7 @@ export default function BannersGrid({
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                className="transition-transform duration-500 group-hover:scale-105"
               />
             ) : (
               /* Placeholder background when path is empty */
